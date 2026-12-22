@@ -1,0 +1,13 @@
+{
+ "arm": "tropical",
+ "seed": 0,
+ "cfg": {
+  "lr": 0.006129329207095639,
+  "weight_decay": 0.013227833923976102,
+  "head_init_mult": 2.0576893445093276
+ },
+ "acc": 86.57,
+ "train_seconds": 86.5238988860001,
+ "diverged": false,
+ "final_loss": 0.31427448987960815
+}

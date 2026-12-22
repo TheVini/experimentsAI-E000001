@@ -1,0 +1,13 @@
+{
+ "arm": "tropical_nonorm",
+ "trial": 9,
+ "cfg": {
+  "lr": 0.00041362507988818936,
+  "weight_decay": 0.005151550316139072,
+  "head_init_mult": 0.7112802444926014
+ },
+ "acc": 60.2,
+ "train_seconds": 38.602880240000104,
+ "diverged": false,
+ "final_loss": 1.0681228637695312
+}

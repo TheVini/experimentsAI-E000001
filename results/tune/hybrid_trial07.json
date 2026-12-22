@@ -1,0 +1,13 @@
+{
+ "arm": "hybrid",
+ "trial": 7,
+ "cfg": {
+  "lr": 0.002534673711704337,
+  "weight_decay": 0.0014203355808455535,
+  "head_init_mult": 0.4824647835609779
+ },
+ "acc": 78.74,
+ "train_seconds": 32.86262768500001,
+ "diverged": false,
+ "final_loss": 0.5571187138557434
+}

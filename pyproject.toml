@@ -1,0 +1,16 @@
+[project]
+name = "e001-tropical-vs-dense"
+version = "0.1.0"
+description = "ExperimentsAI E000001: tropical (max-plus) layer vs dense layer on CIFAR-10"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

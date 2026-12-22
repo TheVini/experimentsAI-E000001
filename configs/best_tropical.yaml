@@ -1,0 +1,5 @@
+arm: tropical
+head_init_mult: 2.0576893445093276
+lr: 0.006129329207095639
+val_acc: 80.96
+weight_decay: 0.013227833923976102

@@ -1,0 +1,132 @@
+id: E000001
+title: Tropical vs dense layer on CIFAR-10
+slug: tropical-vs-dense
+status: concluded
+derived_from: null
+techniques:
+- tropical (max-plus) layer
+- compute-matched comparison
+- TOST equivalence testing
+references:
+- title: Sparse Hybrid Linear-Morphological Networks (arXiv:2504.09289)
+  url: https://arxiv.org/abs/2504.09289
+  reason: 'closest prior work: max-plus classifier head on CNNs, CIFAR-10'
+- title: Training Deep Morphological Neural Networks as Universal Approximators (arXiv:2505.09710)
+  url: https://arxiv.org/abs/2505.09710
+  reason: hybrid linear/morphological layers
+- title: An Alternative Practice of Tropical Convolution to Traditional CNNs (arXiv:2103.02096)
+  url: https://arxiv.org/abs/2103.02096
+  reason: tropical convolutions on CIFAR-10
+- title: Compound and Parallel Modes of Tropical CNNs (arXiv:2504.06881)
+  url: https://arxiv.org/abs/2504.06881
+  reason: min-plus plus max-plus kernels in ResNets
+- title: Zhang, Naitzat, Lim. Tropical Geometry of Deep Neural Networks. ICML 2018
+  url: https://proceedings.mlr.press/v80/zhang18i.html
+  reason: background theory
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10 dataset
+pros:
+- 'Dense head: 89.65% test accuracy, stable across hyperparameters'
+- Hybrid head costs half the accuracy loss of all-tropical
+cons:
+- 'Max-plus head: -3.89 pp (95% CI -4.28 to -3.51) at equal ops'
+- 28% slower training in naive PyTorch
+- Much more hyperparameter-sensitive; needs BN (+1.6 pp)
+potential_benefits: None shown for accuracy; multiplier-free hardware or sparsity remain untested
+fields:
+- efficient inference
+- multiplier-free hardware
+conclusion: Max-plus head is 3.9 pp worse than dense at equal ops and tuning (CIFAR-10, 10 seeds)
+concluded_on: '2026-12-19'
+hypothesis:
+  h1: Mean CIFAR-10 test accuracy of the tropical-head CNN differs from the dense-head CNN by >= 1.0 pp (two-sided).
+  h0: '|difference| >= 1.0 pp rejected only if TOST (alpha 0.05, margin 1.0 pp) shows equivalence.'
+  preregistered_on: 2026-12-19
+findings:
+- id: F-001
+  kind: negative
+  statement: 'Max-plus head vs dense head, CIFAR-10, equal ops and tuning budget: Δ = −3.89 pp (95% CI [−4.28, −3.51], n =
+    10 seeds per arm, Cohen''s d = −9.76, Holm p = 3e−11, TOST not equivalent within ±1 pp).'
+  leads_to:
+  - F-002
+  - F-003
+  contradicted_by: []
+  supersedes: []
+- id: F-002
+  kind: positive
+  statement: 'Batch normalization after max-plus layers: +1.60 pp (84.15 → 85.75 %, n = 10 per arm; exploratory).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-003
+  kind: negative
+  statement: 'Hybrid head (max-plus then dense) vs dense: Δ = −1.94 pp (95% CI [−2.18, −1.71], d = −7.83, Holm p = 3e−12,
+    n = 10 per arm).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-19'
+    N: 1.5
+    E: 4
+    R: 2.5
+    trl: 3
+    A: 0
+    C: 2.5
+    justification:
+      N: Max-plus heads on CNNs with CIFAR-10 already exist [1]; novelty limited to the pre-registered equal-ops, equal-tuning,
+        multi-seed comparison. Search was 3 web queries, abstract-level.
+      E: 10 seeds, |d| = 9.8, Holm p < 1e-10, TOST rejects equivalence; single dataset and architecture, so 4 not 5.
+      R: Code, uv.lock, logs and one-command script exist; not yet run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept in a lab setting.'
+      A: 'No measurable practical gain: lower accuracy, 28% slower.'
+      C: 'Active but niche topic: several 2025 preprints, not central at major venues.'
+    search_queries:
+    - tropical neural network max-plus layer image classification CIFAR-10 morphological network
+    - Tropical Geometry of Deep Neural Networks Zhang Naitzat Lim ICML 2018
+    - Smyrnis Maragos multiplierless sparse machine learning margin tropical polynomials
+  last_commit:
+    date: '2026-12-22'
+    N: 1.5
+    E: 4
+    R: 3.0
+    trl: 3
+    A: 0
+    C: 2.5
+    justification:
+      N: Max-plus heads on CNNs with CIFAR-10 already exist [1]; novelty limited to the pre-registered equal-ops, equal-tuning,
+        multi-seed comparison. Search was 3 web queries, abstract-level.
+      E: 10 seeds, |d| = 9.8, Holm p < 1e-10, TOST rejects equivalence; single dataset and architecture, so 4 not 5.
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, logs and one-command
+        script exist; not yet run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept in a lab setting.'
+      A: 'No measurable practical gain: lower accuracy, 28% slower.'
+      C: 'Active but niche topic: several 2025 preprints, not central at major venues.'
+    search_queries:
+    - tropical neural network max-plus layer image classification CIFAR-10 morphological network
+    - Tropical Geometry of Deep Neural Networks Zhang Naitzat Lim ICML 2018
+    - Smyrnis Maragos multiplierless sparse machine learning margin tropical polynomials
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- tropical (max-plus) layer
+- compute-matched comparison
+- TOST equivalence testing
+- negative results
+- reproducibility
+abstract: Max-plus (tropical) layers replace multiply-accumulate by add-and-max and are a candidate for multiplier-free inference.
+  We test whether replacing the two hidden layers of a small CNN's classifier head by max-plus layers changes CIFAR-10 accuracy
+  at equal operation count and equal tuning budget (12 random-search trials per arm). With 10 seeds per arm and pre-registered
+  Welch tests with Holm correction and TOST, the max-plus head is 3.89 pp worse than the dense head (95% CI −4.28 to −3.51,
+  d = −9.8), removing batch normalization costs a further 1.6 pp, and a hybrid head recovers about half of the gap (−1.94
+  pp). Max-plus heads were also far more sensitive to hyperparameters. In this setting, we find no accuracy benefit that would
+  offset the lack of speed-up.
