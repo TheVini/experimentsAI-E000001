@@ -19,6 +19,9 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | DOI (Zenodo) | [10.5281/zenodo.25544119](https://doi.org/10.5281/zenodo.25544119) (all versions); v1.0.0: [10.5281/zenodo.25544120](https://doi.org/10.5281/zenodo.25544120) |
 <!-- END:index-row -->
 
+Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
+
+
 
 Status: **concluded** (ERS approved by the author) · Concluded on: 2026-12-19 · ERS at conclusion: 2.13 · ERS at last commit: 2.20 · Total processing time: 1.3 h (all runs in `logs/runs.jsonl`, including smoke tests)
 
