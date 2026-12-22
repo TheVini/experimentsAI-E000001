@@ -16,7 +16,7 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | efficient inference, multiplier-free hardware |
 | Relevance at conclusion | 2.13 |
 | Relevance at last commit | 2.20 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25544119](https://doi.org/10.5281/zenodo.25544119) (all versions); v1.0.0: [10.5281/zenodo.25544120](https://doi.org/10.5281/zenodo.25544120) |
 <!-- END:index-row -->
 
 
